@@ -1,0 +1,1 @@
+This is a basic retail discount engine using JavaScript conditionals and loops. This tool will simulate pricing decisions based on customer types, product inventory levels, and promotional categories.

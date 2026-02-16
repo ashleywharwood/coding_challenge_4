@@ -120,3 +120,24 @@ for (let customerNum = 1; customerNum <= 3; customerNum++) {
     console.log(`Total: $${total.toFixed(2)}`);
 }
 
+// Key/Value Pairs for Products
+
+console.log("Single Product Details");
+
+let sampleProduct = products[0];
+
+for (let key in sampleProduct) {
+    console.log(`${key}: ${sampleProduct[key]}`);
+}
+
+// Destrucring and Object.entries for Product Details 
+console.log("All Products After Inventory Updates");
+
+for (let product of products) {
+
+    console.log(`Product: ${product.name}`);
+
+    for (let [key, value] of Object.entries(product)) {
+        console.log(`${key}: ${value}`);
+    }
+} 
