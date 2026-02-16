@@ -33,7 +33,7 @@ let products = [
     }
 ]
 
-// Discount Loop
+// Discount Loop Using Switch Statement
 
 for (let product of products) {
     let discount = 0;
@@ -55,12 +55,68 @@ for (let product of products) {
         default:
             discount = 0;
     }
-product.discountedPrice = (product.price * (1 - discount)).toFixed(2);  
+product.discountedPrice = (product.price * (1 - discount));  
 }
 
 // Output the discounted prices
+
+console.log("Discounted Prices:");
+
 for (let product of products) {
-    console.log(`${product.name}: Original Price: $${product.price}, Discounted Price: $${product.discountedPrice}`);
+    console.log(`${product.name}: Original Price: $${product.price}, Discounted Price: $${product.discountedPrice.toFixed(2)}`);
 }
 
+
+// Customer type options
+let customerOptions = {
+    student: "5%",
+    senior: "7%",
+    regular: "0%"
+};
+
+console.log("Available Customer Types and Discounts:");
+console.log(customerOptions);
+
+
+// Checkout Simulation with Customer Types and Additional Discounts
+
+const customerTypes = ["student", "senior", "regular"];
+
+for (let customerNum = 1; customerNum <= 3; customerNum++) {
+
+    // Randomly assign a type
+    const customerType =
+        customerTypes[Math.floor(Math.random() * customerTypes.length)];
+
+    let additionalDiscount = 0;
+
+    // Customer Type Discounts Using If-Else Statements
+    if (customerType === "student") {
+        additionalDiscount = 0.05;
+    }
+    else if (customerType === "senior") {
+        additionalDiscount = 0.07;
+    }
+    else {
+        additionalDiscount = 0;
+    }
+
+    console.log(`--- Customer ${customerNum} (${customerType}) ---`);
+
+    let total = 0;
+
+    for (let product of products) {
+
+        if (product.inventory > 0) {
+
+            total += product.discountedPrice;
+
+            product.inventory--; // reduce inventory
+        }
+    }
+
+    total = total * (1 - additionalDiscount);
+
+    console.log(`Total: $${total.toFixed(2)}`);
+}
 
